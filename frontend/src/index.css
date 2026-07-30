@@ -1,0 +1,6 @@
+/* Style bazowe zapewnia CssBaseline z MUI - tutaj tylko drobne uzupełnienia. */
+html,
+body,
+#root {
+  height: 100%;
+}

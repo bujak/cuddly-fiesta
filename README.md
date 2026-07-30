@@ -70,6 +70,8 @@ widać, po jakie dane agent sięgnął i dlaczego zdecydował tak, a nie inaczej
 
 ## Uruchomienie
 
+### Backend
+
 ```bash
 export ANTHROPIC_API_KEY=sk-ant-...      # opcjonalne, patrz niżej
 mvn spring-boot:run
@@ -77,6 +79,21 @@ mvn spring-boot:run
 
 Aplikacja startuje na `http://localhost:8080`, konsola H2: `http://localhost:8080/h2-console`
 (JDBC URL `jdbc:h2:mem:complaints`, użytkownik `sa`, puste hasło).
+
+### Frontend
+
+Panel webowy (React 19 + Vite 8 + Material UI 9) znajduje się w katalogu [`frontend/`](frontend/):
+
+```bash
+cd frontend
+npm install
+npm run dev        # http://localhost:5173
+```
+
+Dev server proxuje `/api` na port 8080, więc backend musi działać równolegle.
+Panel zawiera formularz zgłoszenia, listę reklamacji ze statusami oraz panel pracownika
+do akceptacji/odrzucenia zgłoszeń skierowanych do weryfikacji - wraz z podglądem śladu
+decyzyjnego agenta. Szczegóły: [`frontend/README.md`](frontend/README.md).
 
 ### Tryb bez klucza API
 
@@ -171,7 +188,8 @@ mvn test
 ## Struktura
 
 ```
-com.example.complaints
+frontend/             panel React (Vite + Material UI)
+src/main/java/com/example/complaints
 ├── agent/            ocena powodu: kontrakt, agent Claude, heurystyka zapasowa
 │   └── tool/         narzędzia udostępniane modelowi
 ├── api/              kontrolery REST, DTO, obsługa błędów

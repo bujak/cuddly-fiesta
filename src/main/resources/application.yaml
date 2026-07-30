@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: complaint-agent
+
+  datasource:
+    url: jdbc:h2:mem:complaints;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+server:
+  port: 8080
+
+complaints:
+  auto-approval:
+    # Reklamacje do 100 zł zgłoszone w ciągu 14 dni od zakupu akceptujemy automatycznie.
+    max-amount: 100.00
+    max-days-since-purchase: 14
+  agent:
+    # auto = Claude, jeśli jest ANTHROPIC_API_KEY; w przeciwnym razie lokalna heurystyka.
+    # Dostępne: auto | claude | heuristic
+    mode: auto
+    model: claude-opus-5
+    effort: medium
+    max-tokens: 8000
+    max-iterations: 8
+
+logging:
+  level:
+    com.example.complaints: INFO

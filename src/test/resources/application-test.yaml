@@ -1,0 +1,11 @@
+complaints:
+  agent:
+    # Testy nie wołają Claude API - deterministyczna heurystyka.
+    mode: heuristic
+  auto-approval:
+    max-amount: 100.00
+    max-days-since-purchase: 14
+
+logging:
+  level:
+    com.example.complaints: WARN
